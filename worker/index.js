@@ -35,7 +35,7 @@ async function searchMembers(request, env) {
 }
 
 // Form field -> maximum length. The order matches the INSERT below.
-const FIELDS = { name: 80, father: 80, age: 3, email: 120, occ: 100, mobile: 10, address: 300, family: 500, utr: 12 };
+const FIELDS = { name: 80, father: 80, age: 3, email: 120, occ: 100, mobile: 10, address: 300, family: 500, utr: 12, amount: 6 };
 
 // Enrolment stays closed until both settings are filled in.
 const paymentSettings = (env) =>
@@ -59,12 +59,16 @@ async function enrol(request, env) {
   if (!/^[6-9]\d{9}$/.test(f.mobile)) return json({ error: "Enter a 10-digit mobile number." }, 400);
   if (!/^\d{12}$/.test(f.utr)) return json({ error: "Enter the 12-digit UPI reference (UTR) number." }, 400);
 
+  if (!/^\d+$/.test(f.amount) || Number(f.amount) < Number(settings.fee)) {
+    return json({ error: `The minimum amount is ₹${settings.fee}.` }, 400);
+  }
+
   try {
     const row = await env.DB.prepare(
       `INSERT INTO enrolments (name, father, age, email, occupation, mobile, address, family, utr, amount)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`
     )
-      .bind(...Object.keys(FIELDS).map((key) => f[key]), settings.fee)
+      .bind(...Object.keys(FIELDS).map((key) => f[key]))
       .first();
     return json({ reference: `DCS-${row.id}` }, 201);
   } catch (e) {

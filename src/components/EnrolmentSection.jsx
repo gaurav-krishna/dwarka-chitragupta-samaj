@@ -16,6 +16,7 @@ export default function EnrolmentSection({ onToast }) {
   const [error, setError] = useState("");
   const [pay, setPay] = useState(null); // UPI settings from the server
   const [qr, setQr] = useState("");
+  const [amount, setAmount] = useState("");
   const [utr, setUtr] = useState("");
   const [busy, setBusy] = useState(false);
   const [reference, setReference] = useState("");
@@ -23,14 +24,22 @@ export default function EnrolmentSection({ onToast }) {
   useEffect(() => {
     fetch("/api/enrol")
       .then((res) => res.json())
-      .then(async (s) => {
+      .then((s) => {
         if (!s.upiId) return;
-        const link = `upi://pay?pa=${encodeURIComponent(s.upiId)}&pn=${encodeURIComponent(s.payee)}&am=${s.fee}&cu=INR&tn=Enrolment`;
-        setQr(await QRCode.toDataURL(link, { width: 220, margin: 1 }));
-        setPay({ ...s, link });
+        setPay(s);
+        setAmount(s.fee);
       })
       .catch(() => {});
   }, []);
+
+  // The QR follows the amount, never going below the minimum.
+  const upiLink = pay
+    ? `upi://pay?pa=${encodeURIComponent(pay.upiId)}&pn=${encodeURIComponent(pay.payee)}&am=${Math.max(Number(amount), Number(pay.fee))}&cu=INR&tn=Enrolment`
+    : "";
+
+  useEffect(() => {
+    if (upiLink) QRCode.toDataURL(upiLink, { width: 220, margin: 1 }).then(setQr);
+  }, [upiLink]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -44,7 +53,7 @@ export default function EnrolmentSection({ onToast }) {
       const res = await fetch("/api/enrol", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, utr })
+        body: JSON.stringify({ ...form, utr, amount })
       });
       const data = await res.json();
       if (res.ok) {
@@ -77,7 +86,7 @@ export default function EnrolmentSection({ onToast }) {
               </h2>
             </div>
             <p style={{ margin: 0, color: "var(--muted)", fontSize: "0.95rem" }}>
-              Fill in the form and pay the enrolment fee by UPI. Membership starts once the payment is verified.
+              Fill in the form and pay the enrolment contribution by UPI. Membership starts once the payment is verified.
             </p>
 
             <dl style={{ borderTop: "1px solid var(--border)", paddingTop: "1.1rem", margin: 0, display: "flex", flexDirection: "column", gap: "0.9rem", fontSize: "0.875rem" }}>
@@ -146,11 +155,13 @@ export default function EnrolmentSection({ onToast }) {
 
                 {pay ? (
                   <div style={{ borderTop: "1px solid var(--border)", paddingTop: "1rem", display: "flex", flexWrap: "wrap", gap: "1rem", alignItems: "center" }}>
-                    <img src={qr} width="160" height="160" alt={`UPI QR code to pay ₹${pay.fee}`} />
+                    <img src={qr} width="160" height="160" alt="UPI QR code for the enrolment payment" />
                     <div style={{ flex: "1 1 14rem", fontSize: "0.8rem" }}>
                       <p style={{ margin: "0 0 0.5rem" }}>
-                        Pay <strong>₹{pay.fee}</strong> to <strong>{pay.payee}</strong> ({pay.upiId}) with any UPI app. On a phone, <a href={pay.link}>open your UPI app</a>.
+                        Pay at least <strong>₹{pay.fee}</strong> to <strong>{pay.payee}</strong> ({pay.upiId}) with any UPI app. On a phone, <a href={upiLink}>open your UPI app</a>.
                       </p>
+                      <label htmlFor="f-amount" style={{ display: "block", fontSize: "0.75rem", fontWeight: 600, marginBottom: "0.35rem" }}>Amount paid (₹) *</label>
+                      <input id="f-amount" type="number" min={pay.fee} className="input" value={amount} onChange={(e) => setAmount(e.target.value)} style={{ marginBottom: "0.5rem" }} />
                       <label htmlFor="f-utr" style={{ display: "block", fontSize: "0.75rem", fontWeight: 600, marginBottom: "0.35rem" }}>7. UPI reference (UTR) number *</label>
                       <input id="f-utr" className="input" inputMode="numeric" maxLength={12} value={utr} onChange={(e) => setUtr(e.target.value.replace(/\D/g, ""))} placeholder="12 digits, shown after payment" />
                     </div>
