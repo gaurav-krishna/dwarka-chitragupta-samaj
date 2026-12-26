@@ -10,7 +10,7 @@ export default function Hero({ onOpenRsvp, onToast }) {
     setDiyaLit(next);
     if (next) {
       setDiyaCount((c) => c + 1);
-      onToast("Diya lit! Jai Shri Chitragupta Maharaj");
+      onToast("Diya lit! Jai Shri Chitragupt Maharaj");
     }
   };
 
@@ -62,7 +62,7 @@ export default function Hero({ onOpenRsvp, onToast }) {
             </div>
           </div>
 
-          {/* Front-page Bhagwan Shri Chitragupta Maharaj Portrait + Interactive Diya */}
+          {/* Front-page Bhagwan Shri Chitragupt Maharaj Portrait + Interactive Diya */}
           <div style={{ display: "flex", justifyContent: "center" }} className="fade-in">
             <div className="card" style={{ width: "100%", maxWidth: "23rem", position: "relative", overflow: "hidden", boxShadow: "0 14px 30px rgba(31, 26, 23, 0.08)" }}>
               <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "5px", background: "linear-gradient(90deg, var(--marigold), var(--vermilion), var(--peacock))" }} />
@@ -75,7 +75,7 @@ export default function Hero({ onOpenRsvp, onToast }) {
                 <div style={{ position: "relative", width: "100%", aspectRatio: "3 / 4", borderRadius: "1rem", overflow: "hidden", border: "1px solid rgba(245, 158, 11, 0.35)" }}>
                   <img
                     src="/bhagwan-chitragupta.jpg"
-                    alt="Bhagwan Shri Chitragupta Maharaj seated on a golden throne with kalam and Karma Lekha Jokha ledger"
+                    alt="Bhagwan Shri Chitragupt Maharaj seated on a golden throne with kalam and Karma Lekha Jokha ledger"
                     style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
                   />
                   <div

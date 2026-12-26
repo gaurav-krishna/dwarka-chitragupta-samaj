@@ -1,5 +1,5 @@
 export const SAMAJ_INFO = {
-  title: "Dwarka Chitragupta Samaj",
+  title: "Dwarka Chitragupt Samaj",
   hindiTitle: "द्वारका चित्रगुप्त समाज",
   regnNo: "46968/2003",
   panNo: "AAJAD1641C",

@@ -110,7 +110,7 @@ export default function VanshavaliSection() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem", marginBottom: "1rem" }}>
               <div>
                 <p style={{ margin: "0 0 0.2rem", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 700, color: "var(--saffron)" }}>
-                  Chitragupta Vanshavali · {selectedKula.region}
+                  Chitragupt Vanshavali · {selectedKula.region}
                 </p>
                 <h3 className="font-serif" style={{ margin: 0, fontSize: "1.6rem", fontWeight: 600 }}>{selectedKula.kula}</h3>
               </div>
