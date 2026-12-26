@@ -26,7 +26,7 @@ export default function RsvpModal({ open, onClose, onToast }) {
               24th Annual Mahotsav
             </p>
             <h3 className="font-serif" style={{ margin: 0, fontSize: "1.55rem", fontWeight: 600 }}>
-              Sri Chitragupta Puja RSVP
+              Sri Chitragupt Puja RSVP
             </h3>
           </div>
           <button type="button" onClick={onClose} aria-label="Close" style={{ padding: "0.35rem 0.6rem", borderRadius: "9999px", border: "1px solid var(--border)", background: "var(--bg)", cursor: "pointer" }}>
