@@ -9,6 +9,7 @@ export default function Navbar({ onOpenRsvp }) {
     { href: "#vanshavali", label: "12 Kulas" },
     { href: "#heritage", label: "Heritage & Quiz" },
     { href: "#committee", label: "Committee" },
+    { href: "#directory", label: "Directory" },
     { href: "#enrol", label: "Enrolment" }
   ];
 

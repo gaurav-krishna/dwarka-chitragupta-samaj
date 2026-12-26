@@ -6,6 +6,7 @@ import VanshavaliSection from "./components/VanshavaliSection";
 import HeritageSection from "./components/HeritageSection";
 import CommitteeSection from "./components/CommitteeSection";
 import EnrolmentSection from "./components/EnrolmentSection";
+import MemberSearch from "./components/MemberSearch";
 import RsvpModal from "./components/RsvpModal";
 import { SAMAJ_INFO } from "./data/samajData";
 
@@ -28,6 +29,7 @@ export default function App() {
         <VanshavaliSection />
         <HeritageSection onToast={showToast} />
         <CommitteeSection />
+        <MemberSearch />
         <EnrolmentSection onToast={showToast} />
       </main>
 
