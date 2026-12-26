@@ -3,12 +3,9 @@ export const SAMAJ_INFO = {
   hindiTitle: "द्वारका चित्रगुप्त समाज",
   regnNo: "46968/2003",
   panNo: "AAJAD1641C",
-  mahotsavTitle: "24th Sri Chitragupt Puja Mahotsav 2026",
-  mahotsavDate: "Wednesday, 11th November, 2026",
   office: "Flat No. 74, Sector 12, Pocket-6, Rainbow Apartments (DDA Flats), Dwarka, New Delhi – 110075",
   email: "dcsamaj2003@gmail.com",
-  helpline: "7004078690 / 9654383328",
-  rsvpNumbers: ["9654383328", "9811152552", "9818044894", "9350790009"]
+  helpline: "7004078690 / 9654383328"
 };
 
 export const PRAYERS = {

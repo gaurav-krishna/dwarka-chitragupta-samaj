@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { SAMAJ_INFO } from "../data/samajData";
 
-export default function Navbar({ onOpenRsvp }) {
+export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navItems = [
@@ -44,9 +44,6 @@ export default function Navbar({ onOpenRsvp }) {
           </nav>
 
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <button type="button" className="btn-primary" style={{ padding: "0.5rem 1rem", fontSize: "0.75rem" }} onClick={onOpenRsvp}>
-              Mahotsav RSVP
-            </button>
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}

@@ -64,10 +64,6 @@ export default function EnrolmentSection({ onToast }) {
                 <dt style={{ fontSize: "0.75rem", color: "var(--muted)" }}>E-mail &amp; Helpline</dt>
                 <dd style={{ margin: "0.15rem 0 0" }}>{SAMAJ_INFO.email} · {SAMAJ_INFO.helpline}</dd>
               </div>
-              <div>
-                <dt style={{ fontSize: "0.75rem", color: "var(--muted)" }}>Mahotsav RSVP Desk</dt>
-                <dd style={{ margin: "0.15rem 0 0" }}>{SAMAJ_INFO.rsvpNumbers.join(" · ")}</dd>
-              </div>
             </dl>
           </div>
 
