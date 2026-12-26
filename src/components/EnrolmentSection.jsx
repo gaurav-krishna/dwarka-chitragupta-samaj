@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import QRCode from "qrcode";
 import { SAMAJ_INFO } from "../data/samajData";
 
 export default function EnrolmentSection({ onToast }) {
@@ -13,23 +14,53 @@ export default function EnrolmentSection({ onToast }) {
     family: ""
   });
   const [error, setError] = useState("");
-  const [pass, setPass] = useState(null);
+  const [pay, setPay] = useState(null); // UPI settings from the server
+  const [qr, setQr] = useState("");
+  const [utr, setUtr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [reference, setReference] = useState("");
 
-  const handleSubmit = (e) => {
+  useEffect(() => {
+    fetch("/api/enrol")
+      .then((res) => res.json())
+      .then(async (s) => {
+        if (!s.upiId) return;
+        const link = `upi://pay?pa=${encodeURIComponent(s.upiId)}&pn=${encodeURIComponent(s.payee)}&am=${s.fee}&cu=INR&tn=Enrolment`;
+        setQr(await QRCode.toDataURL(link, { width: 220, margin: 1 }));
+        setPay({ ...s, link });
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.father.trim() || !form.email.includes("@") || !form.mobile.trim()) {
       setError("Please fill in Name, Father’s/Husband’s Name, a valid Email, and Mobile number.");
       return;
     }
     setError("");
-    const id = "DCS-" + Math.floor(10000 + Math.random() * 90000);
-    setPass({ ...form, id });
-    onToast(`Digital Pass ${id} generated`);
+    setBusy(true);
+    try {
+      const res = await fetch("/api/enrol", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, utr })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setReference(data.reference);
+        onToast(`Enrolment ${data.reference} submitted`);
+      } else setError(data.error);
+    } catch {
+      setError("Could not submit right now. Please try again; do not pay twice.");
+    }
+    setBusy(false);
   };
 
   const handleReset = () => {
     setForm({ name: "", father: "", age: "", email: "", occ: "", mobile: "", address: "", family: "" });
-    setPass(null);
+    setUtr("");
+    setReference("");
   };
 
   return (
@@ -46,7 +77,7 @@ export default function EnrolmentSection({ onToast }) {
               </h2>
             </div>
             <p style={{ margin: 0, color: "var(--muted)", fontSize: "0.95rem" }}>
-              Complete the digital enrolment form to generate an instant Samaj Member Pass preview and connect with our Dwarka secretariat.
+              Fill in the form and pay the enrolment fee by UPI. Membership starts once the payment is verified.
             </p>
 
             <dl style={{ borderTop: "1px solid var(--border)", paddingTop: "1.1rem", margin: 0, display: "flex", flexDirection: "column", gap: "0.9rem", fontSize: "0.875rem" }}>
@@ -68,7 +99,7 @@ export default function EnrolmentSection({ onToast }) {
           </div>
 
           <div className="card-lg">
-            {!pass ? (
+            {!reference ? (
               <form onSubmit={handleSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
                 <div className="grid-2">
                   <div>
@@ -113,35 +144,34 @@ export default function EnrolmentSection({ onToast }) {
                   <textarea id="f-family" rows="2" className="input" value={form.family} onChange={(e) => setForm({ ...form, family: e.target.value })} placeholder="1) Spouse name (Age)&#10;2) Child 1 (Age), Child 2 (Age)" />
                 </div>
 
-                {error && <div style={{ fontSize: "0.78rem", color: "var(--vermilion)", fontWeight: 600 }}>{error}</div>}
+                {pay ? (
+                  <div style={{ borderTop: "1px solid var(--border)", paddingTop: "1rem", display: "flex", flexWrap: "wrap", gap: "1rem", alignItems: "center" }}>
+                    <img src={qr} width="160" height="160" alt={`UPI QR code to pay ₹${pay.fee}`} />
+                    <div style={{ flex: "1 1 14rem", fontSize: "0.8rem" }}>
+                      <p style={{ margin: "0 0 0.5rem" }}>
+                        Pay <strong>₹{pay.fee}</strong> to <strong>{pay.payee}</strong> ({pay.upiId}) with any UPI app. On a phone, <a href={pay.link}>open your UPI app</a>.
+                      </p>
+                      <label htmlFor="f-utr" style={{ display: "block", fontSize: "0.75rem", fontWeight: 600, marginBottom: "0.35rem" }}>7. UPI reference (UTR) number *</label>
+                      <input id="f-utr" className="input" inputMode="numeric" maxLength={12} value={utr} onChange={(e) => setUtr(e.target.value.replace(/\D/g, ""))} placeholder="12 digits, shown after payment" />
+                    </div>
+                  </div>
+                ) : (
+                  <p style={{ margin: 0, fontSize: "0.8rem", color: "var(--muted)" }}>Online enrolment is not open yet. Please contact {SAMAJ_INFO.email}.</p>
+                )}
+
+                {error && <div role="alert" style={{ fontSize: "0.78rem", color: "var(--vermilion)", fontWeight: 600 }}>{error}</div>}
 
                 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "0.75rem", paddingTop: "0.25rem" }}>
-                  <p style={{ margin: 0, fontSize: "0.75rem", color: "var(--muted)" }}>Digital Member Enrolment · {SAMAJ_INFO.title}.</p>
-                  <button type="submit" className="btn-primary">Generate Member Pass</button>
+                  <p style={{ margin: 0, fontSize: "0.75rem", color: "var(--muted)" }}>Once approved, your name, mobile and address appear in the members directory.</p>
+                  <button type="submit" className="btn-primary" disabled={!pay || busy}>{busy ? "Submitting…" : "Submit Enrolment"}</button>
                 </div>
               </form>
             ) : (
               <div className="fade-in" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
                 <div style={{ borderRadius: "1rem", border: "1px solid rgba(245, 158, 11, 0.45)", background: "linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(185, 28, 28, 0.08))", padding: "1.5rem" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid rgba(245, 158, 11, 0.3)", paddingBottom: "0.75rem", marginBottom: "1rem" }}>
-                    <div>
-                      <div style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 700, color: "var(--vermilion)" }}>{SAMAJ_INFO.title}</div>
-                      <div style={{ fontSize: "0.75rem", color: "var(--muted)" }}>Provisional Digital Enrolment Pass</div>
-                    </div>
-                    <span className="font-mono" style={{ fontSize: "0.78rem", fontWeight: 700, padding: "0.25rem 0.65rem", borderRadius: "9999px", background: "rgba(245, 158, 11, 0.25)", color: "#92400e" }}>
-                      {pass.id}
-                    </span>
-                  </div>
-
-                  <div className="grid-2" style={{ fontSize: "0.875rem", marginBottom: "1rem" }}>
-                    <div><div style={{ fontSize: "0.72rem", color: "var(--muted)" }}>Member Name</div><strong>{pass.name}</strong></div>
-                    <div><div style={{ fontSize: "0.72rem", color: "var(--muted)" }}>Father / Spouse</div><span>{pass.father}</span></div>
-                    <div><div style={{ fontSize: "0.72rem", color: "var(--muted)" }}>Mobile</div><span className="font-mono" style={{ fontSize: "0.8rem" }}>{pass.mobile}</span></div>
-                    <div><div style={{ fontSize: "0.72rem", color: "var(--muted)" }}>Email</div><span style={{ fontSize: "0.8rem" }}>{pass.email}</span></div>
-                  </div>
-
-                  <p style={{ margin: 0, fontSize: "0.75rem", color: "var(--muted)", borderTop: "1px solid rgba(245, 158, 11, 0.3)", paddingTop: "0.75rem" }}>
-                    To complete official registration, please share your details with <strong>{SAMAJ_INFO.email}</strong> or call <strong>7004078690</strong>.
+                  <strong>Enrolment submitted: {reference}</strong>
+                  <p style={{ margin: "0.5rem 0 0", fontSize: "0.85rem" }}>
+                    Your membership is pending until the treasurer verifies your payment. For questions, write to {SAMAJ_INFO.email}.
                   </p>
                 </div>
 
