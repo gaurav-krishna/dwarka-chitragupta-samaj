@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { SAMAJ_INFO } from "../data/samajData";
 
-export default function Hero({ onOpenRsvp, onToast }) {
+export default function Hero({ onToast }) {
   const [diyaLit, setDiyaLit] = useState(true);
   const [diyaCount, setDiyaCount] = useState(108);
 
@@ -45,16 +45,10 @@ export default function Hero({ onOpenRsvp, onToast }) {
             </h1>
 
             <p style={{ fontSize: "1.05rem", color: "var(--muted)", maxWidth: "36rem", margin: 0 }}>
-              Celebrating the <strong style={{ color: "var(--fg)" }}>{SAMAJ_INFO.mahotsavTitle}</strong> — bringing Kayastha families across Dwarka and Delhi together in devotion to <em>Dharma, Karma, Satya</em>, and the sacred legacy of the pen.
+              Bringing Kayastha families across Dwarka and Delhi together in devotion to <em>Dharma, Karma, Satya</em>, and the sacred legacy of the pen.
             </p>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", paddingTop: "0.25rem" }}>
-              <button type="button" className="btn-primary" onClick={onOpenRsvp}>
-                <span>RSVP for Puja Mahotsav</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
-                </svg>
-              </button>
               <a href="#prayers" className="btn-outline">Perform Digital Aarti</a>
               <a href="#enrol" className="btn-outline" style={{ borderColor: "rgba(15, 118, 110, 0.35)", color: "var(--peacock)" }}>
                 Enrol Family
@@ -66,8 +60,7 @@ export default function Hero({ onOpenRsvp, onToast }) {
           <div style={{ display: "flex", justifyContent: "center" }} className="fade-in">
             <div className="card" style={{ width: "100%", maxWidth: "23rem", position: "relative", overflow: "hidden", boxShadow: "0 14px 30px rgba(31, 26, 23, 0.08)" }}>
               <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "5px", background: "linear-gradient(90deg, var(--marigold), var(--vermilion), var(--peacock))" }} />
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", color: "var(--muted)", paddingTop: "0.25rem" }}>
-                <span style={{ fontWeight: 700, color: "var(--vermilion)" }}>24th Mahotsav</span>
+              <div style={{ display: "flex", justifyContent: "flex-end", fontSize: "0.75rem", color: "var(--muted)", paddingTop: "0.25rem" }}>
                 <span className="font-mono">Regn. {SAMAJ_INFO.regnNo}</span>
               </div>
 
@@ -119,10 +112,6 @@ export default function Hero({ onOpenRsvp, onToast }) {
 
               <div style={{ borderTop: "1px solid var(--border)", paddingTop: "0.75rem", fontSize: "0.75rem", display: "flex", flexDirection: "column", gap: "0.35rem" }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span style={{ color: "var(--muted)" }}>Mahotsav Date</span>
-                  <span style={{ fontWeight: 600 }}>{SAMAJ_INFO.mahotsavDate}</span>
-                </div>
-                <div style={{ display: "flex", justifyContent: "space-between" }}>
                   <span style={{ color: "var(--muted)" }}>Office</span>
                   <span style={{ fontWeight: 500 }}>Sec 12, Pkt 6, Dwarka</span>
                 </div>
@@ -133,10 +122,6 @@ export default function Hero({ onOpenRsvp, onToast }) {
 
         {/* Colourful Highlights Strip */}
         <div className="stats-grid">
-          <div className="card" style={{ background: "rgba(245, 158, 11, 0.1)", borderColor: "rgba(245, 158, 11, 0.25)" }}>
-            <div className="font-serif" style={{ fontSize: "1.6rem", fontWeight: 600, color: "#b45309" }}>24th Year</div>
-            <div style={{ fontSize: "0.75rem", color: "var(--muted)" }}>Sri Chitragupt Puja Mahotsav</div>
-          </div>
           <div className="card" style={{ background: "rgba(185, 28, 28, 0.08)", borderColor: "rgba(185, 28, 28, 0.2)" }}>
             <div className="font-serif" style={{ fontSize: "1.6rem", fontWeight: 600, color: "var(--vermilion)" }}>Est. 2003</div>
             <div style={{ fontSize: "0.75rem", color: "var(--muted)" }}>Regn. {SAMAJ_INFO.regnNo} · {SAMAJ_INFO.panNo}</div>

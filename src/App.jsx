@@ -7,11 +7,9 @@ import HeritageSection from "./components/HeritageSection";
 import CommitteeSection from "./components/CommitteeSection";
 import EnrolmentSection from "./components/EnrolmentSection";
 import MemberSearch from "./components/MemberSearch";
-import RsvpModal from "./components/RsvpModal";
 import { SAMAJ_INFO } from "./data/samajData";
 
 export default function App() {
-  const [rsvpOpen, setRsvpOpen] = useState(false);
   const [toast, setToast] = useState("");
 
   const showToast = (msg) => {
@@ -22,9 +20,9 @@ export default function App() {
 
   return (
     <>
-      <Navbar onOpenRsvp={() => setRsvpOpen(true)} />
+      <Navbar />
       <main>
-        <Hero onOpenRsvp={() => setRsvpOpen(true)} onToast={showToast} />
+        <Hero onToast={showToast} />
         <PrayersSection onToast={showToast} />
         <VanshavaliSection />
         <HeritageSection onToast={showToast} />
@@ -48,8 +46,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      <RsvpModal open={rsvpOpen} onClose={() => setRsvpOpen(false)} onToast={showToast} />
 
       {toast && <div className="toast fade-in">{toast}</div>}
     </>
