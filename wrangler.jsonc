@@ -5,7 +5,9 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": true,
-  "assets": { "directory": "./dist" },
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" },
+  "observability": { "enabled": true },
   "d1_databases": [{ "binding": "DB", "database_name": "dwarka-samaj-members", "database_id": "d52cc046-78ca-46d4-9ea2-90d2f0b9adea" }],
   "ratelimits": [{ "name": "SEARCH_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }]
 }
