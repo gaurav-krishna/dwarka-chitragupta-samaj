@@ -423,6 +423,17 @@ body {
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
 }
 
+.notice-popup {
+  padding: 0;
+  color: var(--fg);
+  margin: auto;
+}
+
+.notice-popup::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+}
+
 .toast {
   position: fixed;
   bottom: 1.25rem;
