@@ -196,7 +196,7 @@ export const COMMITTEE = [
   { name: "Mr. Rajeev Ranjan", role: "Governing Body", group: "Governing Body", phone: "9818388210", badgeBg: "rgba(217, 119, 6, 0.14)", badgeColor: "#92400e" },
   { name: "Dr. Capt. P. R. Prasad", role: "Governing Body", group: "Governing Body", phone: "9871060987", badgeBg: "rgba(217, 119, 6, 0.14)", badgeColor: "#92400e" },
   { name: "Mr. Prakash Kumar", role: "Governing Body", group: "Governing Body", phone: "9810164350", badgeBg: "rgba(217, 119, 6, 0.14)", badgeColor: "#92400e" },
-  { name: "Mr. Rajnish Mohan", role: "Governing Body", group: "Governing Body", phone: "9582459597", badgeBg: "rgba(217, 119, 6, 0.14)", badgeColor: "#92400e" },
+  { name: "Mr. Rajnish Mohan", role: "Governing Body", group: "Governing Body", phone: "9811336338", badgeBg: "rgba(217, 119, 6, 0.14)", badgeColor: "#92400e" },
   { name: "Lt. Col. Anand Jee", role: "Patron", group: "Patrons", phone: "9999112215", badgeBg: "rgba(185, 28, 28, 0.14)", badgeColor: "#991b1b" },
   { name: "Mr. Mukesh Sinha", role: "Patron", group: "Patrons", phone: "9810432185", badgeBg: "rgba(185, 28, 28, 0.14)", badgeColor: "#991b1b" }
 ];
