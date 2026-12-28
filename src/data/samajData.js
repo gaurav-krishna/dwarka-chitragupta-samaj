@@ -210,3 +210,13 @@ export const COMMITTEE_GROUPS = [
   "Governing Body",
   "Patrons"
 ];
+
+// Shown in a popup when the site opens. Leave the list empty to show no popup.
+// "until" (YYYY-MM-DD, optional) is the last day a notice is shown.
+export const NOTICES = [
+  {
+    title: "Online enrolment is now open",
+    text: "Enrol with the Samaj and pay your contribution (minimum ₹1000) by UPI.",
+    link: { href: "#enrol", label: "Enrol now" }
+  }
+];

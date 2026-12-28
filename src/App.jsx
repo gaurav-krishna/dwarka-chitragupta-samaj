@@ -7,6 +7,7 @@ import HeritageSection from "./components/HeritageSection";
 import CommitteeSection from "./components/CommitteeSection";
 import EnrolmentSection from "./components/EnrolmentSection";
 import MemberSearch from "./components/MemberSearch";
+import NoticePopup from "./components/NoticePopup";
 import { SAMAJ_INFO } from "./data/samajData";
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
 
   return (
     <>
+      <NoticePopup />
       <Navbar />
       <main>
         <Hero onToast={showToast} />
